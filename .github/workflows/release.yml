@@ -6,6 +6,19 @@ name: Release
 # Heavier than the Piper workflow because pyinstaller has to freeze
 # torch + TTS — the Linux job alone is ~1 GB unpacked. We use 90 min
 # timeouts (default 360) but keep an eye on cost.
+#
+# No Haiku job: on Haiku the add-on is coqui_xtts_haiku/ (XTTS v2 through
+# audio.cpp), whose zip carries audio.cpp's library, built on Haiku with
+# tools/patches/haiku/, which a GitHub runner cannot do. The Haiku zip is
+# built and tested on the Haiku build VM and attached to the release this
+# workflow made, by hand:
+#
+#     python3.14 tools/build_native.py
+#     python3.14 tools/build_haiku.py
+#     sha256sum coqui-xtts-X.Y.Z-haiku-x86_64.zip > coqui-xtts-X.Y.Z-haiku-x86_64.zip.sha256
+#     gh release upload vX.Y.Z coqui-xtts-X.Y.Z-haiku-x86_64.zip{,.sha256}
+#
+# The catalog's 6-hourly rebuild then picks it up.
 
 on:
   push:

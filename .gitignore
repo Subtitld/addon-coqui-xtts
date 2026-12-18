@@ -7,3 +7,7 @@ dist/
 *.zip.sha256
 *.spec.bak
 .build/
+.pytest_cache/
+
+# Haiku archive staging
+release-staging-haiku/

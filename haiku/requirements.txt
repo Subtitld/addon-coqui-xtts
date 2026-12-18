@@ -1,0 +1,6 @@
+# Pure-Python wheels the Haiku archive carries in bin/lib/ (tools/build_haiku.py):
+# what upstream XTTS's text preprocessing (coqui_xtts_haiku/textnorm.py) uses
+# and audio.cpp does not do: numbers outside English, Chinese and Korean romanization.
+num2words==0.5.14
+pypinyin==0.55.0
+ko_speech_tools==0.1.1

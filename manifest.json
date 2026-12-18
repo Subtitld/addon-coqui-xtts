@@ -1,7 +1,7 @@
 {
   "manifest_version": 1,
   "id": "coqui-xtts",
-  "version": "26.11.1",
+  "version": "26.12.1",
   "display_name": "Coqui XTTS-v2 (offline + voice clone)",
   "summary": "Multilingual neural TTS with 6-second voice cloning. Heavy: ~2 GB model, CPU or CUDA.",
   "author": "Subtitld add-on team",
@@ -9,7 +9,8 @@
   "executable": "bin/coqui-xtts-addon",
   "protocol": 1,
   "startup_timeout_sec": 120,
-  "platforms": ["linux", "macos", "windows"],
+  "platforms": ["linux", "macos", "windows", "haiku"],
+  "haiku_packages": ["python3.14", "numpy_python3.14"],
   "tasks": ["tts.synthesize"],
   "voice_clone": true,
   "languages": ["en", "es", "fr", "de", "it", "pt", "pl", "tr", "ru", "nl", "cs", "ar", "zh-cn", "ja", "hu", "ko"],
