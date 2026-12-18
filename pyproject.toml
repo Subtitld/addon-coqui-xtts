@@ -1,0 +1,39 @@
+# The Haiku build of the add-on (coqui_xtts_haiku/): what
+# tools/build_haiku.py packs, and its tests. The other platforms' build is
+# coqui_xtts_addon.py, frozen by coqui-xtts-addon.spec in the release
+# workflow, which does not use this file.
+
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "subtitld-addon-coqui-xtts-haiku"
+version = "26.12.1"
+description = "Subtitld add-on, Haiku build: XTTS v2 text to speech and voice cloning through audio.cpp"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Subtitld", email = "jbopen@gmail.com" }]
+requires-python = ">=3.10"
+
+# The model runs in audio.cpp, built by tools/build_native.py into
+# build/assets/ and loaded with ctypes; numpy is HaikuPorts' numpy_python3.14;
+# num2words, pypinyin and ko_speech_tools (pure Python) ship in the Haiku archive's lib/
+# (haiku/requirements.txt); the download uses the standard library.
+dependencies = ["numpy", "num2words==0.5.14", "pypinyin==0.55.0", "ko_speech_tools==0.1.1"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4"]
+
+[project.scripts]
+coqui-xtts-addon = "coqui_xtts_haiku.__main__:main"
+
+[tool.setuptools]
+packages = ["coqui_xtts_haiku"]
+
+[tool.setuptools.package-data]
+coqui_xtts_haiku = ["voices/*.wav"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["weights: needs the model's weights and audio.cpp (built by tools/build_native.py)"]
