@@ -258,8 +258,11 @@ def main() -> int:
 
     # User overrides come in via env vars set by the host (the host reads
     # config from CONFIG['addons']['options']['coqui-xtts']).
-    default_device = os.environ.get('XTTS_DEVICE') or config_defaults.get('device', 'cpu')
-    default_speaker_wav = os.environ.get('XTTS_VOICE_REF_AUDIO') or None
+    # Subtitld passes the Configure settings as COQUI_XTTS_<KEY> (its id, upper-cased).
+    default_device = (os.environ.get('COQUI_XTTS_DEVICE') or os.environ.get('XTTS_DEVICE')
+                      or config_defaults.get('device', 'cpu'))
+    default_speaker_wav = (os.environ.get('COQUI_XTTS_VOICE_REF_AUDIO')
+                           or os.environ.get('XTTS_VOICE_REF_AUDIO') or None)
 
     write_frame({
         'type': 'hello',
